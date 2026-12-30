@@ -1,0 +1,47 @@
+import os
+import telebot
+from telebot import types
+
+bot = telebot.TeleBot(os.getenv("BOT_TOKEN"))
+
+@bot.message_handler(commands=["start"])
+def start(message):
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    markup.row("⚡ Подключить VPN", "💎 Тарифы")
+    markup.row("👤 Мой профиль", "📖 Инструкция")
+    markup.row("💬 Поддержка")
+
+    bot.send_message(
+        message.chat.id,
+        "🚀 Добро пожаловать в NovaVPN!\n\n"
+        "Быстрый и удобный VPN.",
+        reply_markup=markup
+    )
+
+@bot.message_handler(func=lambda message: message.text == "💎 Тарифы")
+def tariffs(message):
+    bot.send_message(
+        message.chat.id,
+        "💎 Тарифы NovaVPN:\n\n"
+        "7 дней — 29 ₽\n"
+        "30 дней — 89 ₽\n"
+        "90 дней — 219 ₽"
+    )
+
+@bot.message_handler(func=lambda message: message.text == "⚡ Подключить VPN")
+def connect(message):
+    bot.send_message(message.chat.id, "⚡ Подключение VPN пока настраивается.")
+
+@bot.message_handler(func=lambda message: message.text == "👤 Мой профиль")
+def profile(message):
+    bot.send_message(message.chat.id, "👤 Твой профиль NovaVPN.\nПодписка: не активна.")
+
+@bot.message_handler(func=lambda message: message.text == "📖 Инструкция")
+def instruction(message):
+    bot.send_message(message.chat.id, "📖 Инструкция по подключению появится здесь.")
+
+@bot.message_handler(func=lambda message: message.text == "💬 Поддержка")
+def support(message):
+    bot.send_message(message.chat.id, "💬 Поддержка: напиши администратору.")
+
+bot.infinity_polling()
